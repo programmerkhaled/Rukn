@@ -1,0 +1,37 @@
+{
+  "Common": {
+    "brand": "RUKN",
+    "tagline": "Built to Remain",
+    "switchLocale": "عربي",
+    "switchLocaleLabel": "Switch to Arabic"
+  },
+  "Playground": {
+    "eyebrow": "Playground · Phase 0",
+    "intro": "A temporary page for testing the identity, grid and scrolling. It will be replaced by the home page.",
+    "colorsTitle": "Colours",
+    "typeTitle": "Type & scale",
+    "gridTitle": "Grid",
+    "gridNote": "12 columns on desktop, 8 on tablet, 4 on mobile.",
+    "patternTitle": "Najdi crenellation pattern",
+    "scrollTitle": "Scroll test",
+    "scrollNote": "Scroll down: the bar fills with your scroll, and the square enters in the reading direction.",
+    "h2Sample": "Homes made to last for generations",
+    "h3Sample": "Collections across Jeddah, Riyadh and the coast",
+    "bodySample": "RUKN Developments builds contemporary apartments and villas inspired by Najdi architecture, with lasting materials and considered detail.",
+    "quoteSample": "A wall built with care tells the story of those who live within it.",
+    "priceLabel": "Starting from",
+    "end": "End of page",
+    "colors": {
+      "plaster": "Plaster",
+      "stone": "Stone",
+      "saffron": "Saffron",
+      "clay": "Najdi clay",
+      "charcoal": "Charcoal",
+      "sandVeil": "Menu backdrop",
+      "seafront": "Seafront",
+      "oasis": "Oases",
+      "city": "City Core",
+      "rare": "Rare"
+    }
+  }
+}
