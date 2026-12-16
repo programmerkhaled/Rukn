@@ -59,6 +59,11 @@
   --text-h3--line-height: var(--lh-h3);
   --text-body: max(0.875rem, calc(1.2vw * var(--s)));
   --text-body--line-height: var(--lh-body);
+  --text-quote: calc(4.2vw * var(--s)); /* serif quotes (font-serif) */
+  --text-quote--line-height: var(--lh-quote);
+  --text-stat: calc(8vw * var(--s)); /* big numbers (values rows) */
+  --text-stat--line-height: var(--lh-h1);
+  --text-stat--letter-spacing: var(--tracking-display);
 
   /* leading-h1 … leading-quote: same per-language values, for custom sizes */
   --leading-h1: var(--lh-h1);
@@ -75,6 +80,23 @@
   --spacing-hero: calc(20vw * var(--s));
   --spacing-logo: calc(20vw * var(--s));
   --spacing-overlay: min(100vw, calc(35vw * var(--s)));
+
+  /* Fixed chrome (section 1): text-nav, text-logo, size-nav-btn, w-menu */
+  --text-nav: max(0.75rem, calc(1vw * var(--s)));
+  --text-nav--line-height: var(--lh-h3);
+  --text-logo: calc(3.1vw * var(--s)); /* English lockup ≈ 20vw (w-logo) */
+  --text-logo--line-height: var(--lh-h1);
+  --spacing-nav-btn: max(44px, calc(2.75vw * var(--s)));
+  --spacing-menu: var(--menu-w);
+
+  /* Selection menu (section 4): w-sel-card, gap-sel-gap, *-sel-pad */
+  --spacing-sel-card: calc(16vw * var(--s)); /* the shrunken page */
+  --spacing-sel-gap: calc(1.6vw * var(--s)); /* between cards */
+  --spacing-sel-pad: calc(1.1vw * var(--s)); /* inside a card */
+
+  /* Preloader (section 2): text-counter */
+  --text-counter: max(1rem, calc(1.1vw * var(--s)));
+  --text-counter--line-height: 1;
 }
 
 /* Breakpoints from §4 (max-width, matching --s): tablet:* ≤1024 · mobile:* ≤650 */
@@ -90,6 +112,41 @@
     color-scheme: light;
     --s: 1;
     --cols: 12;
+
+    /* Hover motion: one duration for the whole chrome */
+    --duration-hover: 0.5s;
+
+    /* Menu panel width: square card, full width (minus page padding) on mobile */
+    --menu-w: min(calc(100vw - 2 * var(--spacing-page)), calc(22vw * var(--s)));
+
+    /* Space the fixed header takes at the top (logo line + gutters) */
+    --chrome-top: calc(2 * var(--spacing-gutter) + 1.4 * var(--text-logo));
+
+    /* Corner frame around the hero square (preloader → hero) */
+    --frame-gap: calc(0.9vw * var(--s));
+    --frame-corner: calc(2.4vw * var(--s));
+    --frame-stroke: 1.5px;
+
+    /* Physical side of the reading start/end, for transform-origin */
+    --origin-start: left;
+    --origin-end: right;
+
+    /* Collection scroll stage (AGENTS.md §5.7-2) */
+    --stage-h: 110svh; /* the cover the square grows into */
+    --stage-scroll: 2; /* scroll length of the growth, in screen heights */
+    --stage-hold: 5svh; /* short hold once it is full */
+    --stage-ratio: 1.5; /* hero photos are 3:2 (src/lib/media.js) */
+  }
+
+  @media (max-width: 650px) and (orientation: portrait) {
+    :root {
+      --stage-scroll: 1.2;
+    }
+  }
+
+  [dir="rtl"] {
+    --origin-start: right;
+    --origin-end: left;
   }
 
   /* -------------------------------------------------------
@@ -122,6 +179,7 @@
     :root {
       --s: 2.25;
       --cols: 4;
+      --menu-w: calc(100vw - 2 * var(--spacing-page));
     }
   }
 
@@ -185,6 +243,613 @@
   mask-image: url("/patterns/najdi.svg");
   mask-repeat: repeat;
   mask-size: 64px 72px;
+}
+
+/* =========================================================
+   Fixed chrome (section 1): header, footer bar, menu panel
+   Motion here is CSS-only: transform / opacity / clip-path.
+   ========================================================= */
+
+@layer components {
+  /* Theme set by the page through ChromeProvider: dark text on plaster (default)
+     or plaster text on a coloured page. */
+  [data-chrome] {
+    --chrome-fg: var(--color-charcoal);
+    --chrome-btn: var(--color-clay);
+    --chrome-btn-fg: var(--color-plaster);
+    --chrome-fill: var(--color-charcoal);
+    --chrome-fill-fg: var(--color-plaster);
+    --focus-color: var(--color-clay);
+  }
+
+  [data-chrome="light"] {
+    --chrome-fg: var(--color-plaster);
+    --chrome-btn: var(--color-plaster);
+    --chrome-btn-fg: var(--color-charcoal);
+    --chrome-fill: var(--color-plaster);
+    --chrome-fill-fg: var(--color-charcoal);
+    --focus-color: var(--color-plaster);
+  }
+
+  .chrome-ink {
+    color: var(--chrome-fg);
+    transition: color 0.4s var(--ease-rukn);
+  }
+
+  /* Skip link: hidden until focused */
+  .skip-link {
+    position: fixed;
+    inset-block-start: var(--spacing-gutter);
+    inset-inline-start: var(--spacing-page);
+    z-index: 70;
+    transform: translateY(calc(-100% - var(--spacing-gutter) - 4px));
+  }
+
+  .skip-link:focus-visible {
+    transform: none;
+  }
+
+  /* ---- 1. Underline: draws from the reading start, leaves towards the end ---- */
+  .link-underline {
+    position: relative;
+  }
+
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: var(--origin-end);
+    transition: transform var(--duration-hover) var(--ease-rukn);
+  }
+
+  .link-underline[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  /* ---- 4. Focus ring = four corners (RUKN touch) ---- */
+  .focus-corners {
+    position: relative;
+  }
+
+  .focus-corners:focus-visible {
+    outline: none;
+  }
+
+  .focus-corners:focus-visible::before {
+    --c: var(--focus-color, var(--color-clay));
+    --l: 0.5rem;
+    --t: 2px;
+    content: "";
+    position: absolute;
+    inset: -0.4rem;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--c) 0 0) top left / var(--l) var(--t),
+      linear-gradient(var(--c) 0 0) top left / var(--t) var(--l),
+      linear-gradient(var(--c) 0 0) top right / var(--l) var(--t),
+      linear-gradient(var(--c) 0 0) top right / var(--t) var(--l),
+      linear-gradient(var(--c) 0 0) bottom left / var(--l) var(--t),
+      linear-gradient(var(--c) 0 0) bottom left / var(--t) var(--l),
+      linear-gradient(var(--c) 0 0) bottom right / var(--l) var(--t),
+      linear-gradient(var(--c) 0 0) bottom right / var(--t) var(--l);
+    background-repeat: no-repeat;
+  }
+
+  /* ---- 5. Logo: the small stone settles into the corner ---- */
+  .logo-mark rect {
+    transform-box: fill-box;
+    transition: transform 0.6s var(--ease-rukn);
+  }
+
+  /* ---- 2. "Our projects": fill wipes up, four squares become four corners ---- */
+  .sel-btn {
+    position: relative;
+    border: 1px solid var(--chrome-fg);
+    color: var(--chrome-fg);
+    transition:
+      color 0.4s var(--ease-rukn),
+      border-color 0.4s var(--ease-rukn);
+  }
+
+  .sel-fill {
+    position: absolute;
+    inset: -1px;
+    background-color: var(--chrome-fill);
+    color: var(--chrome-fill-fg);
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path var(--duration-hover) var(--ease-rukn);
+  }
+
+  .sel-icon {
+    position: relative;
+    display: block;
+    width: 0.9em;
+    height: 0.9em;
+    flex: none;
+  }
+
+  /* Each quarter is the whole icon box turned 0/90/180/270°, so one rule draws all four. */
+  .sel-q {
+    position: absolute;
+    inset: 0;
+  }
+
+  .sel-q:nth-child(2) { transform: rotate(90deg); }
+  .sel-q:nth-child(3) { transform: rotate(180deg); }
+  .sel-q:nth-child(4) { transform: rotate(270deg); }
+
+  .sel-q > span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 34%;
+    height: 34%;
+    background-color: currentColor;
+    transform-origin: 0 0;
+    transform: translate(18%, 18%);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 100% 100%, 100% 100%, 0 100%);
+    transition:
+      transform var(--duration-hover) var(--ease-rukn),
+      clip-path var(--duration-hover) var(--ease-rukn);
+  }
+
+  /* ---- 3. Menu button: short bar grows on hover, both turn into × when open ---- */
+  .menu-btn {
+    background-color: var(--chrome-btn);
+    color: var(--chrome-btn-fg);
+    transition:
+      background-color 0.4s var(--ease-rukn),
+      color 0.4s var(--ease-rukn);
+  }
+
+  .menu-bars {
+    position: relative;
+    display: block;
+    width: 40%;
+    height: 40%;
+  }
+
+  .menu-bar {
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: 2px;
+    margin-top: -1px;
+    transition: transform var(--duration-hover) var(--ease-rukn);
+  }
+
+  .menu-bar:first-child { transform: translateY(-0.22em); }
+  .menu-bar:last-child { transform: translateY(0.22em); }
+
+  .menu-bar > span {
+    display: block;
+    height: 100%;
+    background-color: currentColor;
+    transform-origin: var(--origin-start);
+    transition: transform var(--duration-hover) var(--ease-rukn);
+  }
+
+  .menu-bar:last-child > span { transform: scaleX(0.55); }
+
+  .menu-btn[aria-expanded="true"] .menu-bar:first-child { transform: rotate(45deg); }
+  .menu-btn[aria-expanded="true"] .menu-bar:last-child { transform: rotate(-45deg); }
+  .menu-btn[aria-expanded="true"] .menu-bar > span { transform: none; }
+
+  /* Footer actions step aside when a page section repeats the CTA (section 10) */
+  .chrome-actions {
+    transition:
+      transform 0.8s var(--ease-rukn),
+      opacity 0.8s var(--ease-rukn);
+  }
+
+  .chrome-actions[data-hidden="true"] {
+    transform: translateY(150%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @media (hover: hover) {
+    .link-underline:hover::after {
+      transform: scaleX(1);
+      transform-origin: var(--origin-start);
+    }
+
+    .logo-link:hover .logo-mark rect {
+      transform: translate(-30%, -30%);
+    }
+
+    .sel-btn:hover .sel-fill {
+      clip-path: inset(0 0 0 0);
+    }
+
+    .sel-btn:hover .sel-q > span {
+      transform: translate(0, 0) scale(1.15);
+      clip-path: polygon(0 0, 100% 0, 100% 30%, 30% 30%, 30% 100%, 0 100%);
+    }
+
+    .menu-btn:hover .menu-bar > span {
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .link-underline::after,
+    .logo-mark rect,
+    .sel-fill,
+    .sel-q > span,
+    .menu-bar,
+    .menu-bar > span,
+    .chrome-actions {
+      transition-duration: 0.01s;
+    }
+  }
+}
+
+/* =========================================================
+   Preloader (section 2) — first visit per session only.
+   Initial states live here so the server HTML paints them before hydration.
+   ========================================================= */
+
+@layer components {
+  /* Set by the inline gate script on repeat visits (and without JS). */
+  .rukn-preloaded .preloader {
+    display: none;
+  }
+
+  .preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+  }
+
+  /* First image opens from the centre: inset(50%) → inset(0) */
+  .pl-img:first-child {
+    clip-path: inset(50% 50% 50% 50%);
+  }
+
+  .pl-img > div {
+    transform: scale(1.5);
+  }
+
+  /* Next images rise from the bottom: inset(100% 0 0 0) → inset(0) */
+  .pl-img:not(:first-child) {
+    clip-path: inset(100% 0% 0% 0%);
+  }
+
+  .pl-counter-inner {
+    transform: translateY(100%);
+  }
+
+  /* Frame: 4 sides × (corner, middle, corner), drawn clockwise from the reading start.
+     transform only — scaleX / scaleY from 0. */
+  .pl-frame {
+    position: absolute;
+    inset: calc(-1 * var(--frame-gap));
+    pointer-events: none;
+  }
+
+  .pl-seg {
+    position: absolute;
+    background-color: currentColor;
+  }
+
+  .pl-seg[data-side="top"],
+  .pl-seg[data-side="bottom"] {
+    height: var(--frame-stroke);
+    transform: scaleX(0);
+  }
+
+  .pl-seg[data-side="end"],
+  .pl-seg[data-side="start"] {
+    width: var(--frame-stroke);
+    transform: scaleY(0);
+  }
+
+  .pl-seg[data-side="top"] { inset-block-start: 0; transform-origin: var(--origin-start); }
+  .pl-seg[data-side="bottom"] { inset-block-end: 0; transform-origin: var(--origin-end); }
+  .pl-seg[data-side="end"] { inset-inline-end: 0; transform-origin: top; }
+  .pl-seg[data-side="start"] { inset-inline-start: 0; transform-origin: bottom; }
+
+  /* Along the side: part 1 = first corner, 2 = middle, 3 = second corner */
+  .pl-seg[data-side="top"][data-part="1"] { inset-inline-start: 0; width: var(--frame-corner); }
+  .pl-seg[data-side="top"][data-part="2"] { inset-inline-start: var(--frame-corner); width: calc(100% - 2 * var(--frame-corner)); }
+  .pl-seg[data-side="top"][data-part="3"] { inset-inline-end: 0; width: var(--frame-corner); }
+
+  .pl-seg[data-side="end"][data-part="1"] { inset-block-start: 0; height: var(--frame-corner); }
+  .pl-seg[data-side="end"][data-part="2"] { inset-block-start: var(--frame-corner); height: calc(100% - 2 * var(--frame-corner)); }
+  .pl-seg[data-side="end"][data-part="3"] { inset-block-end: 0; height: var(--frame-corner); }
+
+  .pl-seg[data-side="bottom"][data-part="1"] { inset-inline-end: 0; width: var(--frame-corner); }
+  .pl-seg[data-side="bottom"][data-part="2"] { inset-inline-end: var(--frame-corner); width: calc(100% - 2 * var(--frame-corner)); }
+  .pl-seg[data-side="bottom"][data-part="3"] { inset-inline-start: 0; width: var(--frame-corner); }
+
+  .pl-seg[data-side="start"][data-part="1"] { inset-block-end: 0; height: var(--frame-corner); }
+  .pl-seg[data-side="start"][data-part="2"] { inset-block-end: var(--frame-corner); height: calc(100% - 2 * var(--frame-corner)); }
+  .pl-seg[data-side="start"][data-part="3"] { inset-block-start: 0; height: var(--frame-corner); }
+}
+
+/* =========================================================
+   Home hero (section 3) — corner frame + initial states before hydration
+   ========================================================= */
+
+@layer components {
+  .corner-frame {
+    position: absolute;
+    inset: calc(-1 * var(--frame-gap));
+    pointer-events: none;
+  }
+
+  .corner {
+    position: absolute;
+    width: var(--frame-corner);
+    height: var(--frame-corner);
+    border: 0 solid currentColor;
+  }
+
+  .corner[data-corner="top-start"] { inset-block-start: 0; inset-inline-start: 0; border-block-start-width: var(--frame-stroke); border-inline-start-width: var(--frame-stroke); }
+  .corner[data-corner="top-end"] { inset-block-start: 0; inset-inline-end: 0; border-block-start-width: var(--frame-stroke); border-inline-end-width: var(--frame-stroke); }
+  .corner[data-corner="bottom-end"] { inset-block-end: 0; inset-inline-end: 0; border-block-end-width: var(--frame-stroke); border-inline-end-width: var(--frame-stroke); }
+  .corner[data-corner="bottom-start"] { inset-block-end: 0; inset-inline-start: 0; border-block-end-width: var(--frame-stroke); border-inline-start-width: var(--frame-stroke); }
+
+  /* Entry start states (AGENTS.md §5.4), painted by the server HTML */
+  .hero-clip {
+    clip-path: inset(50% 50% 50% 50%);
+  }
+
+  .hero-img {
+    transform: scale(1.5);
+  }
+
+  .hero-corners .corner,
+  .hero-intro {
+    opacity: 0;
+  }
+
+  .marquee-line.hero-line {
+    transform: translateY(140%);
+    clip-path: inset(0% 0% 100% 0%);
+  }
+
+  /* Collection pages start on colour: light chrome from the first paint (before ChromeTheme runs) */
+  :root:has([data-collection-hero]:not([data-hero-ready])) [data-chrome] {
+    --chrome-fg: var(--color-plaster);
+    --chrome-btn: var(--color-plaster);
+    --chrome-btn-fg: var(--color-charcoal);
+    --chrome-fill: var(--color-plaster);
+    --chrome-fill-fg: var(--color-charcoal);
+    --focus-color: var(--color-plaster);
+  }
+
+  /* The fixed chrome enters with the home hero; on other pages it is simply there. */
+  :root:has([data-hero]:not([data-hero-ready])) [data-chrome-item] {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* =========================================================
+   Selection menu (section 4)
+   ========================================================= */
+
+@layer components {
+  .sel-layer {
+    padding-block-start: var(--chrome-top);
+    padding-block-end: var(--spacing-gutter);
+  }
+
+  /* Mobile: the page card sits above the footer bar */
+  @media (max-width: 650px) {
+    .sel-layer {
+      padding-block-end: calc(2 * var(--spacing-gutter) + var(--spacing-nav-btn));
+    }
+  }
+
+  /* Tall 3:5 cards: height from the row, width from the ratio, never wider than a quarter */
+  .sel-col {
+    height: 100%;
+    aspect-ratio: 3 / 5;
+    max-width: calc((100% - 3 * var(--spacing-sel-gap)) / 4);
+    min-width: 0;
+  }
+
+  /* Title scales with its card (container units), Arabic gets a larger size */
+  .sel-top {
+    container-type: size;
+  }
+
+  .sel-title {
+    font-size: min(16cqw, 10cqh);
+    line-height: var(--lh-h3);
+  }
+
+  .sel-title:lang(ar) {
+    font-size: min(20cqw, 10.5cqh);
+  }
+
+  /* Mobile: narrow cards, no description, so the title takes the width */
+  @media (max-width: 650px) {
+    .sel-title,
+    .sel-title:lang(ar) {
+      font-size: min(32cqw, 9cqh);
+    }
+  }
+
+  /* Hover (§5.9 RUKN touch): four corners close in around the card */
+  .sel-corners {
+    z-index: 1;
+    opacity: 0;
+    transform: scale(1.04);
+    transition:
+      opacity var(--duration-hover) var(--ease-rukn),
+      transform var(--duration-hover) var(--ease-rukn);
+  }
+
+  @media (hover: hover) {
+    .sel-link:hover .sel-corners {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .sel-photo img {
+    transition: transform 1.2s var(--ease-out-expo);
+  }
+
+  @media (hover: hover) {
+    .sel-link:hover .sel-photo img {
+      transform: scale(1.06);
+    }
+  }
+
+  /* Open state of the button: squares sit as corners */
+  .sel-btn[aria-expanded="true"] .sel-q > span {
+    transform: translate(0, 0) scale(1.15);
+    clip-path: polygon(0 0, 100% 0, 100% 30%, 30% 30%, 30% 100%, 0 100%);
+  }
+}
+
+/* =========================================================
+   Page grid (AGENTS.md §4): 12 columns · 8 on tablet · 4 on mobile
+   .page-grid = columns + page padding · .page-cols = columns only (inside a padded box)
+   ========================================================= */
+
+@layer components {
+  .page-grid,
+  .page-cols {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--spacing-gutter);
+  }
+
+  .page-grid {
+    padding-inline: var(--spacing-page);
+  }
+
+  @media (max-width: 1024px) {
+    .page-grid,
+    .page-cols {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 650px) {
+    .page-grid,
+    .page-cols {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+
+/* =========================================================
+   Collection hero + scroll stage (section 6, §5.7-1/2)
+   ========================================================= */
+
+@layer components {
+  /* Full-bleed cover, 110svh tall, centred on the hero; clipped to the hero square at rest */
+  .stage-clip {
+    position: absolute;
+    inset-inline: 0;
+    top: calc(50% - var(--stage-h) / 2);
+    height: var(--stage-h);
+    overflow: clip;
+    clip-path: inset(calc(50% - var(--spacing-hero) / 2) calc(50% - var(--spacing-hero) / 2));
+  }
+
+  /* One photo, sized to cover the whole stage (may be wider than the screen), centred.
+     Geometric centring only (not layout), so physical left/top + translate. */
+  .stage-media {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    width: max(100vw, calc(var(--stage-h) * var(--stage-ratio)));
+    aspect-ratio: var(--stage-ratio);
+  }
+
+  /* Rotating photos: the next one rises from the bottom */
+  .stage-slide:not(:first-child) {
+    clip-path: inset(100% 0% 0% 0%);
+  }
+
+  /* Spacer after the pinned hero: growth + hold */
+  .stage-spacer {
+    height: calc(var(--stage-scroll) * 100svh + var(--stage-hold));
+  }
+
+  /* Reduced motion: no scroll stage, the hero simply scrolls away */
+  @media (prefers-reduced-motion: reduce) {
+    .stage-spacer {
+      height: 0;
+    }
+  }
+
+  .stage-hint {
+    opacity: 0;
+  }
+}
+
+/* =========================================================
+   Cursor (section 5, §5.9)
+   Pointer coordinates (clientX / clientY) are physical, so this block uses
+   physical left/top on purpose: it is not layout and must not flip in RTL.
+   ========================================================= */
+
+@layer components {
+  .cursor {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 110;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    visibility: hidden;
+    color: var(--color-plaster);
+    mix-blend-mode: difference; /* readable on plaster, colour and charcoal alike */
+  }
+
+  .cursor-dot,
+  .cursor-ring {
+    position: absolute;
+    left: 0;
+    top: 0;
+    translate: -50% -50%; /* separate from transform, which GSAP scales */
+  }
+
+  .cursor-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: currentColor;
+  }
+
+  .cursor-ring {
+    width: 40px;
+    height: 40px;
+    visibility: hidden;
+  }
+
+  /* Fine pointers with JS: the custom cursor replaces the native one (not in fields) */
+  @media (hover: hover) and (pointer: fine) {
+    html.has-cursor,
+    html.has-cursor * {
+      cursor: none;
+    }
+
+    html.has-cursor :is(input, textarea, select, [contenteditable]) {
+      cursor: text;
+    }
+  }
+
+  @media not ((hover: hover) and (pointer: fine)) {
+    .cursor {
+      display: none;
+    }
+  }
 }
 
 /* =========================================================

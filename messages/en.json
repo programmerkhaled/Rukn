@@ -5,33 +5,117 @@
     "switchLocale": "عربي",
     "switchLocaleLabel": "Switch to Arabic"
   },
-  "Playground": {
-    "eyebrow": "Playground · Phase 0",
-    "intro": "A temporary page for testing the identity, grid and scrolling. It will be replaced by the home page.",
-    "colorsTitle": "Colours",
-    "typeTitle": "Type & scale",
-    "gridTitle": "Grid",
-    "gridNote": "12 columns on desktop, 8 on tablet, 4 on mobile.",
-    "patternTitle": "Najdi crenellation pattern",
-    "scrollTitle": "Scroll test",
-    "scrollNote": "Scroll down: the bar fills with your scroll, and the square enters in the reading direction.",
-    "h2Sample": "Homes made to last for generations",
-    "h3Sample": "Collections across Jeddah, Riyadh and the coast",
-    "bodySample": "RUKN Developments builds contemporary apartments and villas inspired by Najdi architecture, with lasting materials and considered detail.",
-    "quoteSample": "A wall built with care tells the story of those who live within it.",
+  "Chrome": {
+    "wordmark": "Rukn",
+    "about": "About",
+    "contact": "Contact",
+    "selection": "Our Projects",
+    "copyright": "RUKN® 2027",
+    "homeLabel": "RUKN — Home",
+    "navLabel": "Main navigation",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "menuTitle": "Menu",
+    "home": "Home",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "skip": "Skip to content",
+    "language": "Language",
+    "localeShort": "عربي",
+    "localeNames": {
+      "ar": "العربية",
+      "en": "English"
+    },
+    "selectionClose": "Close"
+  },
+  "Preloader": {
+    "label": "Loading"
+  },
+  "Home": {
+    "introLine1": "Contemporary apartments and villas inspired by Najdi architecture",
+    "introLine2": "across Jeddah, Riyadh and the coast",
     "priceLabel": "Starting from",
-    "end": "End of page",
-    "colors": {
-      "plaster": "Plaster",
-      "stone": "Stone",
-      "saffron": "Saffron",
-      "clay": "Najdi clay",
-      "charcoal": "Charcoal",
-      "sandVeil": "Menu backdrop",
-      "seafront": "Seafront",
-      "oasis": "Oases",
-      "city": "City Core",
-      "rare": "Rare"
+    "heroAlt": "Facade of a RUKN residential building with Najdi details"
+  },
+  "Selection": {
+    "title": "Our projects",
+    "backToPage": "Back to the page"
+  },
+  "Collection": {
+    "startingFrom": "Starting from",
+    "heroAlt": "A project from the {name} collection",
+    "scroll": "(Scroll)",
+    "overview": "Overview",
+    "galleryAlt": "{name}: view {n}",
+    "quoteLabel": "From the team",
+    "valuesLabel": "In numbers",
+    "valueAlt": "{name}: {label}",
+    "parallaxAlt": "{name}: view {n}"
+  },
+  "Collections": {
+    "seafront": {
+      "intro": {
+        "title": "Homes that face the sea, built to outlast generations.",
+        "body": "Along the Jeddah corniche, we design apartments and villas that open onto the horizon. Stone façades made for the salt air, shaded spaces drawn from the rawasheen, and details crafted to last."
+      },
+      "quote": {
+        "text": "The sea needs no decoration. Our job is to build a frame worthy of it.",
+        "name": "Eng. Reem Al-Ghamdi",
+        "role": "Head of Architecture, RUKN"
+      },
+      "values": [
+        "Three projects along the waterfront, each with its own private beach and a small marina.",
+        "From quiet apartments to villas right on the water, starting at 140 m².",
+        "The first phase is handed over in Q4 2027, on a published and regularly updated build schedule."
+      ]
+    },
+    "oases": {
+      "intro": {
+        "title": "Green neighbourhoods where shade is part of home.",
+        "body": "In north Riyadh, we plan communities around gardens and shaded walkways. Sixty percent of the land is green, watered with recycled water, and homes gather around inner courtyards, as in Najdi architecture."
+      },
+      "quote": {
+        "text": "When you can walk between homes without feeling the sun, you know the planning was honest.",
+        "name": "Sultan Al-Qahtani",
+        "role": "Director of Urban Planning, RUKN"
+      },
+      "values": [
+        "Two complete communities, with schools, mosques and shops within walking distance.",
+        "Gardens and shaded paths cover more than half the land, watered with recycled water.",
+        "The first homes are handed over in 2028, with the gardens finished before residents move in."
+      ]
+    },
+    "city-core": {
+      "intro": {
+        "title": "Close to everything, quiet the moment you close the door.",
+        "body": "Residential towers in central Riyadh, minutes from the metro, offices and cafés. Careful acoustic insulation, shared rooftops for the evenings, and entrances that protect privacy in a city that never slows down."
+      },
+      "quote": {
+        "text": "The city gives you movement. A home should give you stillness.",
+        "name": "Noura Al-Shehri",
+        "role": "Head of Resident Experience, RUKN"
+      },
+      "values": [
+        "Four mid-rise towers, each with its own lobby and a shared rooftop.",
+        "The metro station is a five-minute walk away, so the car can stay parked.",
+        "The first two towers are handed over in 2027, the other two within a year."
+      ]
+    },
+    "rare": {
+      "intro": {
+        "title": "A handful of homes, for those who seek what is never repeated.",
+        "body": "A landmark tower of only twenty-four residences, each with a plan of its own. Hand-carved local stone, double-height ceilings, and views across the city on every side."
+      },
+      "quote": {
+        "text": "Rarity isn't in the price. It's in something being made only once.",
+        "name": "Faisal Al-Dosari",
+        "role": "Founder & CEO, RUKN"
+      },
+      "values": [
+        "One tower, designed as a landmark on the skyline, not a copy of another.",
+        "Only twenty-four residences, one or two to a floor.",
+        "Handover in 2029, with finishes tailored to each owner."
+      ]
     }
   }
 }
