@@ -11,9 +11,10 @@ export const siteConfig = {
     ar: "ركن للتطوير العقاري: شقق وفلل بتصميم معاصر مستوحى من العمارة النجدية على ساحل جدة وفي قلب الرياض.",
     en: "RUKN Developments: contemporary apartments and villas inspired by Najdi architecture on the Jeddah coast and in the heart of Riyadh.",
   },
+  // Real contact details of the site author: the demo doubles as a way to reach the author.
   contact: {
-    whatsapp: "966500000000", // ديمو
-    email: "sales@rukn.demo",
-    phone: "+966 50 000 0000",
+    whatsapp: "970599718309", // wa.me format: country code + number, no "+"
+    email: "khaled@programmerkhaled.com",
+    phone: "+970 59 971 8309",
   },
 };
