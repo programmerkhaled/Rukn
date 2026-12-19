@@ -541,8 +541,15 @@
     background-color: var(--color-clay);
   }
 
+  /* A square covering the viewport, centred (the morph scales it onto the hero square).
+     Sized here, not in JS, so it is in place at the first paint (no layout shift). Centred,
+     so the inline-start offset is the same in RTL and LTR. */
   .pl-scene {
-    inset: 0;
+    --pl-size: calc(max(100vw, 100dvh) * 1.02);
+    inline-size: var(--pl-size);
+    block-size: var(--pl-size);
+    inset-block-start: calc((100dvh - var(--pl-size)) / 2);
+    inset-inline-start: calc((100vw - var(--pl-size)) / 2);
     will-change: transform;
   }
 

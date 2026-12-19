@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { cacheLife } from "next/cache";
 
 // Open Graph cards (1200×630), drawn with next/og: the page's colour, the mark and wordmark,
 // a big title, a line under it, the price tag, and the Najdi terraces along the bottom edge.
@@ -14,24 +15,18 @@ const SAFFRON = "#C79A5B";
 export const OG_COLORS = { seafront: "#1E3A47", oasis: "#3D5A3C", city: "#8E4A2C", rare: "#221A16", clay: "#8E4A2C" };
 export const ogColor = (collection) => OG_COLORS[collection.bg.replace(/^bg-/, "")];
 
-// Fonts from Google Fonts as full TTF files (next/og reads TTF/OTF, not woff2), fetched once
-// per build. Not text-subset: two subset Arabic fonts in one card crash next/og's shaping.
-const fontCache = new Map();
-function loadFont(family, weight) {
-  const key = `${family}:${weight}`;
-  if (!fontCache.has(key)) {
-    const url = `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, "+")}:wght@${weight}`;
-    const load = fetch(url)
-      .then((res) => res.text())
-      .then((css) => {
-        const src = css.match(/src: url\((.+?)\) format\('(?:opentype|truetype)'\)/)?.[1];
-        if (!src) throw new Error(`OG font not found: ${key}`);
-        return fetch(src).then((res) => res.arrayBuffer());
-      });
-    load.catch(() => fontCache.delete(key)); // retry on the next card after a network error
-    fontCache.set(key, load);
-  }
-  return fontCache.get(key);
+// Fonts from Google Fonts as full TTF files (next/og reads TTF/OTF, not woff2). Not text-subset:
+// two subset Arabic fonts in one card crash next/og's shaping. With cacheComponents an uncached
+// fetch inside the image route fails the request (500), so the download is a "use cache" function:
+// fetched once, then served from the cache (fonts never change).
+async function loadFont(family, weight) {
+  "use cache";
+  cacheLife("max");
+  const url = `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, "+")}:wght@${weight}`;
+  const css = await (await fetch(url)).text();
+  const src = css.match(/src: url\((.+?)\) format\('(?:opentype|truetype)'\)/)?.[1];
+  if (!src) throw new Error(`OG font not found: ${family} ${weight}`);
+  return (await fetch(src)).arrayBuffer();
 }
 
 // One line of Arabic: each word a box, the row reversed (no bidi in next/og). Runs of

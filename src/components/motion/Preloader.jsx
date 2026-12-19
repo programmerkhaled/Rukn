@@ -182,19 +182,10 @@ export function Preloader() {
         }
       };
 
-      // The scene is a square covering the viewport, centred. It only ever scales down (sharp).
-      const placeScene = () => {
-        const size = Math.max(window.innerWidth, window.innerHeight) * 1.02;
-        gsap.set(scene, {
-          width: size,
-          height: size,
-          left: (window.innerWidth - size) / 2,
-          top: (window.innerHeight - size) / 2,
-          right: "auto", // physical box: viewport geometry, same in RTL and LTR
-          bottom: "auto",
-        });
-        return size;
-      };
+      // The scene is a square covering the viewport, centred, sized in CSS (.pl-scene) so it is in
+      // place at the first paint: setting its box from JS moved it after paint (a layout shift).
+      // It only ever scales down (sharp).
+      const sceneSize = () => scene.offsetWidth;
 
       // Cells whose threshold is passed start opening.
       const openUpTo = () => {
@@ -208,15 +199,11 @@ export function Preloader() {
       };
 
       build();
-      placeScene();
       draw();
       canvas.style.background = "transparent"; // CSS clay covered the first paint until now
       gsap.ticker.add(draw);
 
-      const onResize = () => {
-        build();
-        placeScene();
-      };
+      const onResize = () => build();
       window.addEventListener("resize", onResize);
 
       const tl = gsap.timeline({ delay: START_DELAY });
@@ -267,7 +254,7 @@ export function Preloader() {
         gsap.ticker.remove(draw);
         gsap.set([canvas, q(".pl-bg")[0]], { autoAlpha: 0 });
         gsap.set(sceneImg, { scale: 1 });
-        size = placeScene();
+        size = sceneSize();
         const rect = document.querySelector(HERO_TARGET)?.getBoundingClientRect();
         box = rect?.width ? rect : null;
       }, morphAt);
