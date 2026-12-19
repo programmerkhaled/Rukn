@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import { PRELOADER_EVENT, SKIP_CLASS } from "@/lib/preloader";
+import { PRELOADER_EVENT, isPreloaded } from "@/lib/preloader";
 import { Marquee } from "@/components/motion/Marquee";
 import { CornerFrame } from "@/components/motion/CornerFrame";
 import { RuknMark } from "@/components/brand/RuknMark";
@@ -19,7 +19,7 @@ const AFTER_PRELOADER_EXIT = 1; // s: the preloader wipe starts 1s after its exi
 const SIZES = "(max-width: 650px) 45vw, (max-width: 1024px) 31vw, 20vw";
 
 const preloaderActive = () =>
-  !!document.querySelector(".preloader") && !document.documentElement.classList.contains(SKIP_CLASS);
+  !!document.querySelector(".preloader") && !isPreloaded();
 
 export function HomeHero({ tagline, intro, price, imageAlt }) {
   const rootRef = useRef(null);

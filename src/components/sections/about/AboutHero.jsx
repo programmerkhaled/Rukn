@@ -4,7 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { useChrome } from "@/components/chrome/ChromeProvider";
-import { PRELOADER_EVENT, SKIP_CLASS } from "@/lib/preloader";
+import { PRELOADER_EVENT, isPreloaded } from "@/lib/preloader";
 
 // About hero: one pinned scene, its own language (no marquee, no square).
 // The statement's two words sit at opposite corners (start-top, end-bottom) around an arched
@@ -22,7 +22,7 @@ const PART = 0.32; // how far the words travel, in viewport heights
 const CHROME_LIGHT_AT = 0.72; // progress after which the header / footer sit on the photo
 
 const preloaderActive = () =>
-  !!document.querySelector(".preloader") && !document.documentElement.classList.contains(SKIP_CLASS);
+  !!document.querySelector(".preloader") && !isPreloaded();
 
 export function AboutHero({ eyebrow, since, words, summary, scrollLabel, caption, image, alt }) {
   const ref = useRef(null);

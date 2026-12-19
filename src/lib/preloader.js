@@ -9,6 +9,21 @@ export const HERO_TARGET = "[data-hero-media]";
 // Runs in <head> before first paint: hide the overlay on repeat visits.
 export const gateScript = `try{if(sessionStorage.getItem("${PRELOADER_KEY}"))document.documentElement.classList.add("${SKIP_CLASS}")}catch(e){}`;
 
+// True on repeat visits. The class can be dropped after load: switching language remounts the
+// [locale] layout and React resets <html className>. The session flag survives that, so it is read
+// too, and the class is put back for the CSS that hides the overlay.
+export function isPreloaded() {
+  const html = document.documentElement;
+  if (html.classList.contains(SKIP_CLASS)) return true;
+  try {
+    if (!sessionStorage.getItem(PRELOADER_KEY)) return false;
+  } catch {
+    return false;
+  }
+  html.classList.add(SKIP_CLASS);
+  return true;
+}
+
 let phase = "idle"; // "idle" | "running" | "exit" | "done"
 
 export const getPreloaderPhase = () => phase;
@@ -30,4 +45,4 @@ export function setPreloaderPhase(next) {
 
 // True when this visit shows no preloader (repeat visit, or already finished).
 export const preloaderSkipped = () =>
-  typeof document !== "undefined" && document.documentElement.classList.contains(SKIP_CLASS) && phase !== "exit";
+  typeof document !== "undefined" && isPreloaded() && phase !== "exit";

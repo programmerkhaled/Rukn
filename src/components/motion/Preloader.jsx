@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { getLenis } from "@/lib/lenis";
-import { HERO_TARGET, SKIP_CLASS, setPreloaderPhase } from "@/lib/preloader";
+import { HERO_TARGET, isPreloaded, setPreloaderPhase } from "@/lib/preloader";
 
 // ---- Tweakable values (AGENTS.md §5.3, concept 01 "Mashrabiya") ----
 // A clay mashrabiya covers the screen; its cells open one by one like light coming in, revealing
@@ -36,7 +36,7 @@ const SEED = 7;
 const SCENE = "/images/home/hero-01.webp"; // same image as the hero square → seamless hand-off
 
 const subscribe = () => () => {};
-const isSkipped = () => document.documentElement.classList.contains(SKIP_CLASS);
+const isSkipped = isPreloaded;
 
 const waitFor = (promise) =>
   Promise.race([promise, new Promise((resolve) => setTimeout(resolve, MAX_LOAD * 1000))]);
@@ -62,6 +62,7 @@ export function Preloader() {
     () => {
       if (isSkipped()) return; // read the DOM: the hydration pass still sees the server value
       const root = rootRef.current;
+      if (!root) return; // rendered nothing (skipped at render time)
       const q = gsap.utils.selector(root);
       let alive = true;
 

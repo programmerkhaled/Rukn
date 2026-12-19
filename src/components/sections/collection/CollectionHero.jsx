@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import { PRELOADER_EVENT, SKIP_CLASS } from "@/lib/preloader";
+import { PRELOADER_EVENT, isPreloaded } from "@/lib/preloader";
 import { STAGE_RATIO } from "@/lib/media";
 import { ChromeTheme, useChrome } from "@/components/chrome/ChromeProvider";
 import { Marquee } from "@/components/motion/Marquee";
@@ -30,7 +30,7 @@ const AFTER_PRELOADER_EXIT = 1;
 const SIZES = "(min-width: 0px) 100vw";
 
 const preloaderActive = () =>
-  !!document.querySelector(".preloader") && !document.documentElement.classList.contains(SKIP_CLASS);
+  !!document.querySelector(".preloader") && !isPreloaded();
 
 export function CollectionHero({ title, summary, price, images, imageAlt, bg, scrollLabel }) {
   const rootRef = useRef(null);
