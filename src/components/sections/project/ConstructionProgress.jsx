@@ -40,7 +40,7 @@ export function ConstructionProgress({ slug, label, title, progress, updated, mi
         <p lang="en" className="font-display text-stat">
           <RollingNumber value={`${progress}%`} start={START} />
         </p>
-        <LineReveal as="p" className="mt-[0.6em] text-nav opacity-60">
+        <LineReveal as="p" className="mt-[0.6em] text-nav opacity-70">
           {updated}
         </LineReveal>
       </div>
@@ -56,7 +56,7 @@ export function ConstructionProgress({ slug, label, title, progress, updated, mi
               {milestone.status === "current" ? <span className="size-[0.3em] bg-clay" /> : null}
             </span>
             <span className="flex-1">{milestone.label}</span>
-            <span className="text-nav opacity-60">{statusLabels[milestone.status]}</span>
+            <span className="text-nav opacity-70">{statusLabels[milestone.status]}</span>
           </li>
         ))}
       </ol>

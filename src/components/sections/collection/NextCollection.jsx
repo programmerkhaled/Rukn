@@ -55,12 +55,12 @@ function Face({ label, index, title, summary, hint, light = false }) {
 
       <div className="my-auto">
         <p className="font-display text-stat">{title}</p>
-        <p className="mt-[0.6em] max-w-[34ch] text-body opacity-80">{summary}</p>
+        <p className="mt-[0.6em] max-w-[34ch] text-body opacity-85">{summary}</p>
       </div>
 
       <div className="next-progress">
         <div className="flex items-end justify-between gap-gutter">
-          <span className="next-hint text-nav opacity-70">{hint}</span>
+          <span className="next-hint text-nav opacity-85">{hint}</span>
           <span lang="en" dir="ltr" className="rolling font-display text-stat">
             <span className="roll-num">
               {PLACES.map(({ place, cells }) => (

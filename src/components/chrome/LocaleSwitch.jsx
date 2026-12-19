@@ -43,7 +43,7 @@ export function LocaleSwitch({ variant = "short", onNavigate, className = "" }) 
               locale={code}
               hrefLang={code}
               onClick={onNavigate}
-              className="link-underline focus-corners opacity-70 transition-opacity duration-300 hover:opacity-100"
+              className="link-underline focus-corners opacity-85 transition-opacity duration-300 hover:opacity-100"
             >
               {t(`localeNames.${code}`)}
             </Link>

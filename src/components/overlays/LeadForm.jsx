@@ -110,7 +110,7 @@ export function LeadForm({ idPrefix = "lead", preset = null, autoFocus = false, 
         </label>
         {/* Numbers read left to right in both languages */}
         <div dir="ltr" className="lead-field flex items-baseline gap-[0.6em] focus-within:border-clay">
-          <span lang="en" className="opacity-60">
+          <span lang="en" className="opacity-70">
             +966
           </span>
           <input
@@ -127,7 +127,7 @@ export function LeadForm({ idPrefix = "lead", preset = null, autoFocus = false, 
           />
         </div>
         {fieldError("phone") ?? (
-          <p id={id("phone-hint")} className="mt-[0.5em] text-nav opacity-60">
+          <p id={id("phone-hint")} className="mt-[0.5em] text-nav opacity-70">
             {t("phoneHint")}
           </p>
         )}
@@ -198,7 +198,7 @@ export function LeadForm({ idPrefix = "lead", preset = null, autoFocus = false, 
             <path d="M2 10h15M11 4l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.6" />
           </svg>
         </button>
-        <p className="text-nav opacity-60">{t("privacy")}</p>
+        <p className="text-nav opacity-70">{t("privacy")}</p>
       </div>
     </form>
   );

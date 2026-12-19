@@ -64,7 +64,7 @@ export default async function ContactPage({ params }) {
                   {office.city}
                 </LineReveal>
                 <address className="mt-[0.8em] not-italic opacity-80">{office.address}</address>
-                <p className="mt-[0.3em] opacity-60">{office.hours}</p>
+                <p className="mt-[0.3em] opacity-70">{office.hours}</p>
                 <a
                   href={mapsUrl(`${office.address}, ${office.city}`)}
                   target="_blank"

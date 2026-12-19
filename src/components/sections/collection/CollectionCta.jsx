@@ -43,7 +43,7 @@ export function CollectionCta({ slug, title, action, note, lead = `c:${slug}` })
             <path d="M2 10h15M11 4l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.6" />
           </svg>
         </button>
-        <p className="text-nav opacity-70">{note}</p>
+        <p className="text-nav opacity-85">{note}</p>
       </div>
     </section>
   );

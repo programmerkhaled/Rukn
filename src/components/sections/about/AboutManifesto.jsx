@@ -24,6 +24,7 @@ export function AboutManifesto({ index, label, text, note }) {
       return whenNear(el, contextSafe(() => SplitText.create(el, {
         type: "lines",
         linesClass: "manifesto-line",
+        aria: "none", // the visible copy is aria-hidden (kashida); the sr-only copy is read instead
         autoSplit: true,
         onSplit: (self) => {
           justifyLines(self.lines, el.closest("[lang]")?.lang);
@@ -44,7 +45,8 @@ export function AboutManifesto({ index, label, text, note }) {
       <SectionLabel index={index} id="about-manifesto" className="col-span-full mb-block">
         {label}
       </SectionLabel>
-      <p className="manifesto-text col-span-10 col-start-2 font-display text-h2 tablet:col-span-8 tablet:col-start-1 mobile:col-span-4 mobile:text-h3">
+      <p className="sr-only">{text}</p>
+      <p aria-hidden="true" className="manifesto-text col-span-10 col-start-2 font-display text-h2 tablet:col-span-8 tablet:col-start-1 mobile:col-span-4 mobile:text-h3">
         {text}
       </p>
       <p className="col-span-4 col-start-8 mt-block text-body opacity-70 tablet:col-span-5 tablet:col-start-4 mobile:col-span-4 mobile:col-start-1">

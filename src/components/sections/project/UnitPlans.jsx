@@ -104,7 +104,7 @@ export function UnitPlans({ slug, label, title, tabsLabel, units, labels, lead }
             aria-controls={id("panel", 0)}
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
-            className="plan-tab relative pb-[0.8em] transition-opacity duration-(--duration-hover) aria-[selected=false]:opacity-50 hover:opacity-100"
+            className="plan-tab relative pb-[0.8em] transition-opacity duration-(--duration-hover) aria-[selected=false]:opacity-70 hover:opacity-100"
           >
             {item.name}
           </button>

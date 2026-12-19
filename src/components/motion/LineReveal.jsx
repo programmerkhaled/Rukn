@@ -43,6 +43,9 @@ export function LineReveal({ as: Tag = "div", children, className = "", delay = 
           SplitText.create(el, {
             type: "lines",
             linesClass: "reveal-line",
+            // Lines only: the words stay whole and in order, so assistive tech reads the split text
+            // as is. ("auto" would put aria-label on a <p>/<div>, where it is not allowed.)
+            aria: "none",
             autoSplit: true,
             onSplit: (self) => revealLines(self.lines, { trigger: el, delay, duration }),
           }),

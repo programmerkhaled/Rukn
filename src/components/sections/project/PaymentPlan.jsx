@@ -64,7 +64,7 @@ export function PaymentPlan({ slug, label, title, steps, note }) {
         ))}
       </ol>
 
-      <p className="col-span-full mt-block text-nav opacity-60">{note}</p>
+      <p className="col-span-full mt-block text-nav opacity-70">{note}</p>
     </section>
   );
 }

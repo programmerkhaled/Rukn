@@ -35,7 +35,7 @@ export function ContactChannels({ items }) {
             <span className="flex flex-col gap-[0.6em]">
               <span className="flex items-baseline gap-[0.8em] text-nav">
                 <span>{item.label}</span>
-                <span className="opacity-60">{item.hint}</span>
+                <span className="opacity-70">{item.hint}</span>
               </span>
               <LineReveal as="span" lang={item.latin ? "en" : undefined} dir={item.latin ? "ltr" : undefined} className="block font-display text-h4 whitespace-nowrap">
                 {item.value}
