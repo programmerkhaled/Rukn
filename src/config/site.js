@@ -1,5 +1,9 @@
+// Site origin for metadata, sitemap, robots and OG: an explicit NEXT_PUBLIC_SITE_URL (custom
+// domain) wins, then the Vercel production domain (set by Vercel at build time), then local dev.
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
 export const siteConfig = {
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? (vercelHost ? `https://${vercelHost}` : "http://localhost:3000"),
   name: { ar: "ركن", en: "RUKN" },
   tagline: { ar: "نبني ما يبقى", en: "Built to Remain" },
   founded: 2011, // ديمو
