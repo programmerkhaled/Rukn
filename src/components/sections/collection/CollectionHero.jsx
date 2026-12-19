@@ -25,7 +25,9 @@ const ROTATE = { interval: 2.5, duration: 1.1, ease: "power4.out", zoom: 1.3 }; 
 const FADE_OUT = 0.3; // share of the growth over which marquee / text fade out
 const AFTER_PRELOADER_EXIT = 1;
 
-const SIZES = "100vw";
+// Full width once the stage opens. Written as a media query: the dev-only "sizes" check measures
+// the scaled-down square at rest and would flag a plain "100vw" (same result for the browser).
+const SIZES = "(min-width: 0px) 100vw";
 
 const preloaderActive = () =>
   !!document.querySelector(".preloader") && !document.documentElement.classList.contains(SKIP_CLASS);

@@ -4,11 +4,11 @@ import { RevealImage } from "@/components/motion/RevealImage";
 // Collection intro + gallery (AGENTS.md §5.7-3): H2 in lines, a paragraph, two photos.
 // Desktop: title over 9 columns, paragraph offset to the end half, then a wide photo
 // at the start and a tall one at the end, dropped to the bottom.
-export function CollectionIntro({ label, title, body, images, alts }) {
+export function CollectionIntro({ slug, label, title, body, images, alts }) {
   const [wide, tall] = images;
 
   return (
-    <section aria-labelledby="collection-intro-title" className="page-grid py-section text-charcoal">
+    <section aria-labelledby={`collection-intro-title-${slug}`} className="page-grid py-stack text-charcoal">
       <p className="col-span-full mb-gutter flex items-center gap-[0.6em] text-nav">
         <span lang="en">(01)</span>
         <span aria-hidden="true" className="h-px w-[3em] bg-stone" />
@@ -17,7 +17,7 @@ export function CollectionIntro({ label, title, body, images, alts }) {
 
       <LineReveal
         as="h2"
-        id="collection-intro-title"
+        id={`collection-intro-title-${slug}`}
         className="col-span-9 font-display text-h2 tablet:col-span-8 mobile:col-span-4"
       >
         {title}
@@ -25,12 +25,12 @@ export function CollectionIntro({ label, title, body, images, alts }) {
 
       <LineReveal
         as="p"
-        className="col-span-5 col-start-7 mt-section text-body tablet:col-span-5 tablet:col-start-4 mobile:col-span-4 mobile:col-start-1 mobile:mt-gutter"
+        className="col-span-5 col-start-7 mt-block text-body tablet:col-span-5 tablet:col-start-4 mobile:col-span-4 mobile:col-start-1 mobile:mt-gutter"
       >
         {body}
       </LineReveal>
 
-      <div className="col-span-full mt-section grid grid-cols-subgrid items-end gap-y-gutter">
+      <div className="col-span-full mt-block grid grid-cols-subgrid items-end gap-y-gutter">
         <RevealImage
           src={wide.src}
           alt={alts[0]}

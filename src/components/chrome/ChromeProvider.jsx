@@ -4,7 +4,7 @@ import { createContext, use, useCallback, useEffect, useRef, useState } from "re
 
 // Shared state for the fixed chrome (header, footer bar, menu panel).
 // Later sections read/write it: the selection menu (4), collection pages set the
-// theme (6), the CTA section hides the footer actions (10).
+// theme (6), the CTA section hides the footer actions (10), CTAs open the interest form (11).
 const ChromeContext = createContext(null);
 
 export function ChromeProvider({ children }) {
@@ -20,6 +20,15 @@ export function ChromeProvider({ children }) {
     });
   }, []);
   const [actionsHidden, setActionsHidden] = useState(false);
+  // Interest form overlay (section 11): { open, preset }, opened from CTAs anywhere.
+  // preset picks the "preferred project" option: "c:<collection>" or "p:<project>".
+  const [lead, setLead] = useState({ open: false, preset: null });
+  const openLead = useCallback((preset = null) => setLead({ open: true, preset }), []);
+  const closeLead = useCallback(() => setLead((current) => ({ ...current, open: false })), []);
+  // Thank-you dialog after any interest form; data { name, method, waUrl } stays while it fades out.
+  const [thanks, setThanks] = useState({ open: false, data: null });
+  const showThanks = useCallback((data) => setThanks({ open: true, data }), []);
+  const closeThanks = useCallback(() => setThanks((current) => ({ ...current, open: false })), []);
   const menuButtonRef = useRef(null);
 
   const value = {
@@ -31,6 +40,12 @@ export function ChromeProvider({ children }) {
     setTheme,
     actionsHidden,
     setActionsHidden,
+    lead,
+    openLead,
+    closeLead,
+    thanks,
+    showThanks,
+    closeThanks,
     menuButtonRef,
   };
 

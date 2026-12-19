@@ -137,7 +137,7 @@ export function HomeHero({ tagline, intro, price, imageAlt }) {
       <div data-hero-media className="hero-square relative size-hero text-charcoal [grid-area:1/1]">
         <div className="hero-clip absolute inset-0 overflow-hidden bg-stone">
           <div className="hero-img absolute inset-0">
-            <Image src="/images/home/hero-01.avif" alt={imageAlt} fill preload fetchPriority="high" sizes={SIZES} className="object-cover" />
+            <Image src="/images/home/hero-01.webp" alt={imageAlt} fill preload fetchPriority="high" sizes={SIZES} className="object-cover" />
           </div>
         </div>
         <CornerFrame className="hero-corners" />

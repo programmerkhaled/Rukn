@@ -64,10 +64,11 @@ export function TransitionProvider({ children }) {
     }
   }, []);
 
-  // navigate("/collections/seafront", { color, fromRect, flat })
+  // navigate("/collections/seafront", { color, fromRect, flat, instant })
   //  color: CSS colour of the layer · fromRect: DOMRect it grows from · flat: the page starts on that colour
+  //  instant: the screen already shows that colour (scroll-driven fill), so cover at once
   const navigate = useCallback(
-    (href, { color = "var(--color-clay)", fromRect = null, flat = false } = {}) => {
+    (href, { color = "var(--color-clay)", fromRect = null, flat = false, instant = false } = {}) => {
       const layer = layerRef.current;
       const s = state.current;
       if (s.phase !== "idle") return false;
@@ -82,13 +83,20 @@ export function TransitionProvider({ children }) {
         s.phase = "covered";
         emit("covered");
         s.safety = setTimeout(() => enter(null, true), SAFETY * 1000);
+        // Back to the top while the layer hides the page, so the new page mounts at 0:
+        // its once-only reveals must not fire (or kill themselves mid-setup) at the old offset.
+        getLenis()?.scrollTo(0, { immediate: true, force: true });
+        window.scrollTo(0, 0);
         router.push(href, { scroll: true });
       };
 
       gsap.killTweensOf(layer);
       gsap.set(layer, { visibility: "visible", backgroundColor: color, opacity: 1 });
 
-      if (prefersReducedMotion()) {
+      if (instant) {
+        gsap.set(layer, { clipPath: "inset(0% 0% 0% 0%)" });
+        covered();
+      } else if (prefersReducedMotion()) {
         gsap.fromTo(layer, { opacity: 0, clipPath: "inset(0% 0% 0% 0%)" }, { opacity: 1, ...REDUCED, onComplete: covered });
       } else if (fromRect) {
         gsap.fromTo(layer, { clipPath: insetFromRect(fromRect) }, { clipPath: "inset(0px 0px 0px 0px)", ...GROW, onComplete: covered });

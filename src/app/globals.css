@@ -57,11 +57,16 @@
   --text-h2--letter-spacing: var(--tracking-display);
   --text-h3: calc(3.65vw * var(--s));
   --text-h3--line-height: var(--lh-h3);
+  --text-h4: calc(2.4vw * var(--s)); /* contact values (phone / email) on one line */
+  --text-h4--line-height: var(--lh-h3);
   --text-body: max(0.875rem, calc(1.2vw * var(--s)));
   --text-body--line-height: var(--lh-body);
   --text-quote: calc(4.2vw * var(--s)); /* serif quotes (font-serif) */
+  --text-display: var(--display-size); /* About statement + journey year: no --s, capped by svh, per language */
+  --text-display--line-height: var(--lh-h1);
+  --text-display--letter-spacing: var(--tracking-display);
   --text-quote--line-height: var(--lh-quote);
-  --text-stat: calc(8vw * var(--s)); /* big numbers (values rows) */
+  --text-stat: min(calc(8vw * var(--s)), 12vw); /* big numbers, CTA, next title — capped so single words fit on phones */
   --text-stat--line-height: var(--lh-h1);
   --text-stat--letter-spacing: var(--tracking-display);
 
@@ -76,6 +81,8 @@
   --spacing-page: calc(4.5vw * var(--s));
   --spacing-gutter: calc(2.6vw * var(--s));
   --spacing-section: calc(14vw * var(--s));
+  --spacing-stack: calc(7vw * var(--s)); /* each section's own top / bottom padding: two stacked sections = one --spacing-section */
+  --spacing-block: calc(5.5vw * var(--s)); /* rhythm inside a section: label → title → content */
   --spacing-overlay-pad: calc(3.6vw * var(--s));
   --spacing-hero: calc(20vw * var(--s));
   --spacing-logo: calc(20vw * var(--s));
@@ -93,6 +100,9 @@
   --spacing-sel-card: calc(16vw * var(--s)); /* the shrunken page */
   --spacing-sel-gap: calc(1.6vw * var(--s)); /* between cards */
   --spacing-sel-pad: calc(1.1vw * var(--s)); /* inside a card */
+
+  /* Projects slider (section 9): w-slide (cards 52vw × 33.7vw, never wider than the page) */
+  --spacing-slide: min(calc(52vw * var(--s)), calc(100vw - 2 * var(--spacing-page)));
 
   /* Preloader (section 2): text-counter */
   --text-counter: max(1rem, calc(1.1vw * var(--s)));
@@ -166,6 +176,7 @@
     --lh-body: 1.35;
     --lh-quote: 1.1;
     --tracking-display: -0.02em;
+    --display-size: min(12vw, 36svh); /* Unbounded is wide: "to Remain" must fit one line on phones; svh keeps the hero on one screen */
   }
 
   @media (max-width: 1024px) {
@@ -207,6 +218,7 @@
     --lh-h3: 1.5;
     --lh-body: 1.7;
     --lh-quote: 1.3;
+    --display-size: min(13vw, 30svh);
   }
 }
 
@@ -308,6 +320,23 @@
 
   .link-underline[aria-current="page"]::after {
     transform: scaleX(1);
+  }
+
+  /* Touch: small text links get a ~44px tall tap area. Padding grows the hit box, the negative
+     margin gives the space back (inline links ignore it and keep their line box), and the
+     underline stays under the text. Fine pointers keep the tight box. */
+  @media (pointer: coarse) {
+    .link-underline {
+      --tap-pad: max(0.5em, (2.75rem - 1lh) / 2);
+      --tap-pad-x: 0.4em; /* short words like "EN" */
+      padding: var(--tap-pad) var(--tap-pad-x);
+      margin: calc(var(--tap-pad) * -1) calc(var(--tap-pad-x) * -1);
+    }
+
+    .link-underline::after {
+      inset-block-end: var(--tap-pad);
+      inset-inline: var(--tap-pad-x);
+    }
   }
 
   /* ---- 4. Focus ring = four corners (RUKN touch) ---- */
@@ -506,70 +535,24 @@
     z-index: 100;
   }
 
-  /* First image opens from the centre: inset(50%) → inset(0) */
-  .pl-img:first-child {
-    clip-path: inset(50% 50% 50% 50%);
+  /* Concept 01 "Mashrabiya": clay lattice (canvas) over the hero scene.
+     The canvas is clay in CSS until its first draw, so the server paint is covered. */
+  .pl-lattice {
+    background-color: var(--color-clay);
   }
 
-  .pl-img > div {
-    transform: scale(1.5);
+  .pl-scene {
+    inset: 0;
+    will-change: transform;
   }
 
-  /* Next images rise from the bottom: inset(100% 0 0 0) → inset(0) */
-  .pl-img:not(:first-child) {
-    clip-path: inset(100% 0% 0% 0%);
+  .pl-scene-img {
+    transform: scale(1.15);
   }
 
   .pl-counter-inner {
     transform: translateY(100%);
   }
-
-  /* Frame: 4 sides × (corner, middle, corner), drawn clockwise from the reading start.
-     transform only — scaleX / scaleY from 0. */
-  .pl-frame {
-    position: absolute;
-    inset: calc(-1 * var(--frame-gap));
-    pointer-events: none;
-  }
-
-  .pl-seg {
-    position: absolute;
-    background-color: currentColor;
-  }
-
-  .pl-seg[data-side="top"],
-  .pl-seg[data-side="bottom"] {
-    height: var(--frame-stroke);
-    transform: scaleX(0);
-  }
-
-  .pl-seg[data-side="end"],
-  .pl-seg[data-side="start"] {
-    width: var(--frame-stroke);
-    transform: scaleY(0);
-  }
-
-  .pl-seg[data-side="top"] { inset-block-start: 0; transform-origin: var(--origin-start); }
-  .pl-seg[data-side="bottom"] { inset-block-end: 0; transform-origin: var(--origin-end); }
-  .pl-seg[data-side="end"] { inset-inline-end: 0; transform-origin: top; }
-  .pl-seg[data-side="start"] { inset-inline-start: 0; transform-origin: bottom; }
-
-  /* Along the side: part 1 = first corner, 2 = middle, 3 = second corner */
-  .pl-seg[data-side="top"][data-part="1"] { inset-inline-start: 0; width: var(--frame-corner); }
-  .pl-seg[data-side="top"][data-part="2"] { inset-inline-start: var(--frame-corner); width: calc(100% - 2 * var(--frame-corner)); }
-  .pl-seg[data-side="top"][data-part="3"] { inset-inline-end: 0; width: var(--frame-corner); }
-
-  .pl-seg[data-side="end"][data-part="1"] { inset-block-start: 0; height: var(--frame-corner); }
-  .pl-seg[data-side="end"][data-part="2"] { inset-block-start: var(--frame-corner); height: calc(100% - 2 * var(--frame-corner)); }
-  .pl-seg[data-side="end"][data-part="3"] { inset-block-end: 0; height: var(--frame-corner); }
-
-  .pl-seg[data-side="bottom"][data-part="1"] { inset-inline-end: 0; width: var(--frame-corner); }
-  .pl-seg[data-side="bottom"][data-part="2"] { inset-inline-end: var(--frame-corner); width: calc(100% - 2 * var(--frame-corner)); }
-  .pl-seg[data-side="bottom"][data-part="3"] { inset-inline-start: 0; width: var(--frame-corner); }
-
-  .pl-seg[data-side="start"][data-part="1"] { inset-block-end: 0; height: var(--frame-corner); }
-  .pl-seg[data-side="start"][data-part="2"] { inset-block-end: var(--frame-corner); height: calc(100% - 2 * var(--frame-corner)); }
-  .pl-seg[data-side="start"][data-part="3"] { inset-block-start: 0; height: var(--frame-corner); }
 }
 
 /* =========================================================
@@ -745,6 +728,139 @@
 }
 
 /* =========================================================
+   CTA button (section 10): rukn-standard on hover; the arrow nudges toward the reading end
+   ========================================================= */
+
+@layer components {
+  .cta-btn {
+    transition: background-color var(--duration-hover) var(--ease-rukn);
+  }
+
+  .cta-arrow {
+    transition: translate var(--duration-hover) var(--ease-rukn);
+  }
+
+  @media (hover: hover) {
+    .cta-btn:hover {
+      background-color: var(--color-charcoal);
+    }
+
+    .cta-btn:hover .cta-arrow,
+    .next-link:hover .cta-arrow {
+      translate: 0.35em 0;
+    }
+
+    [dir="rtl"] .cta-btn:hover .cta-arrow,
+    [dir="rtl"] .next-link:hover .cta-arrow {
+      translate: -0.35em 0;
+    }
+  }
+}
+
+/* =========================================================
+   Interest form (section 11): underlined fields, call / WhatsApp tabs
+   ========================================================= */
+
+@layer components {
+  .lead-label {
+    display: block;
+    margin-block-end: 0.5em;
+    font-size: var(--text-nav);
+    opacity: 0.7;
+  }
+
+  .lead-field {
+    display: block;
+    inline-size: 100%;
+    padding-block: 0.4em;
+    border-block-end: 1px solid color-mix(in srgb, var(--color-charcoal) 30%, transparent);
+    background: transparent;
+    outline: none;
+    transition: border-color var(--duration-hover) var(--ease-rukn);
+  }
+
+  .lead-field:focus,
+  .lead-field:focus-within {
+    border-color: var(--color-clay);
+  }
+
+  .lead-field::placeholder,
+  .lead-field input::placeholder {
+    color: color-mix(in srgb, var(--color-charcoal) 40%, transparent);
+  }
+
+  .lead-field[aria-invalid="true"],
+  .lead-field:has([aria-invalid="true"]) {
+    border-color: var(--color-clay);
+    border-block-end-width: 2px;
+  }
+
+  /* Native select, own chevron at the reading end */
+  .lead-select {
+    appearance: none;
+    cursor: pointer;
+    padding-inline-end: 1.5em;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 8%27%3E%3Cpath d=%27M1 1l5 5 5-5%27 fill=%27none%27 stroke=%27%23221a16%27 stroke-width=%271.4%27/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 0.7em;
+    background-position: right 0.2em center;
+  }
+
+  [dir="rtl"] .lead-select {
+    background-position: left 0.2em center;
+  }
+
+  /* Tabs: the checked one fills with clay (wipes up from the bottom) */
+  .lead-tab::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-clay);
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 0.6s var(--ease-rukn);
+  }
+
+  .lead-tab:has(:checked) {
+    color: var(--color-plaster);
+  }
+
+  .lead-tab:has(:checked)::before {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .lead-tab:has(:focus-visible) {
+    outline: 2px solid var(--color-clay);
+    outline-offset: 2px;
+  }
+
+  .lead-tab + .lead-tab {
+    border-inline-start: 1px solid color-mix(in srgb, var(--color-charcoal) 25%, transparent);
+  }
+}
+
+/* =========================================================
+   Project page (section 12): floor-plan tabs, the active one underlined in clay
+   ========================================================= */
+
+@layer components {
+  .plan-tab::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: -1px;
+    block-size: 2px;
+    background: var(--color-clay);
+    transform: scaleX(0);
+    transform-origin: var(--origin-start);
+    transition: transform 0.6s var(--ease-rukn);
+  }
+
+  .plan-tab[aria-selected="true"]::after {
+    transform: scaleX(1);
+  }
+}
+
+/* =========================================================
    Collection hero + scroll stage (section 6, §5.7-1/2)
    ========================================================= */
 
@@ -808,28 +924,66 @@
     height: 0;
     pointer-events: none;
     visibility: hidden;
-    color: var(--color-plaster);
-    mix-blend-mode: difference; /* readable on plaster, colour and charcoal alike */
+    /* Tone flips with the surface under the pointer (set by Cursor.jsx as data-tone) */
+    --cursor-fill: var(--color-charcoal);
+    --cursor-edge: var(--color-plaster);
+    color: var(--cursor-fill);
   }
 
-  .cursor-dot,
+  .cursor[data-tone="dark"] {
+    --cursor-fill: var(--color-plaster);
+    --cursor-edge: var(--color-charcoal);
+  }
+
+  .cursor-arrow,
+  .cursor-corner,
   .cursor-ring {
     position: absolute;
     left: 0;
     top: 0;
-    translate: -50% -50%; /* separate from transform, which GSAP scales */
+    overflow: visible;
   }
 
-  .cursor-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 9999px;
-    background: currentColor;
+  /* Arrow tip (5, 3.2 in a 24 box) sits exactly on the pointer */
+  .cursor-arrow {
+    width: 26px;
+    height: 26px;
+    translate: -5.4px -3.5px;
+    transform-origin: 5.4px 3.5px;
+    filter: drop-shadow(0 1px 1.5px rgb(34 26 22 / 0.25));
   }
 
+  .cursor-arrow path {
+    fill: var(--cursor-fill);
+    stroke: var(--cursor-edge);
+    stroke-width: 1.4px;
+    stroke-linejoin: round;
+    paint-order: stroke;
+    transition:
+      fill 0.25s ease,
+      stroke 0.25s ease;
+  }
+
+  /* Rukn corner beside the arrow over project cards */
+  .cursor-corner {
+    width: 14px;
+    height: 14px;
+    translate: 20px 20px;
+  }
+
+  .cursor-corner path {
+    stroke: var(--cursor-fill);
+  }
+
+  .cursor-corner rect {
+    fill: var(--color-saffron);
+  }
+
+  /* Loading ring, centred a little below-right of the tip */
   .cursor-ring {
     width: 40px;
     height: 40px;
+    translate: -4px -4px;
     visibility: hidden;
   }
 
@@ -871,4 +1025,236 @@ html.lenis body {
 
 .lenis.lenis-smooth iframe {
   pointer-events: none;
+}
+
+/* =========================================================
+   Rolling number (RollingNumber.jsx): one-line masks, digit columns roll up.
+   --roll-lh: the mask height = one cell. Latin digits only, so one fixed value.
+   ========================================================= */
+
+@layer components {
+  .rolling {
+    --roll-lh: 1.12em;
+    display: inline-block;
+  }
+
+  .roll-num {
+    display: inline-flex;
+    unicode-bidi: isolate;
+  }
+
+  .roll-mask {
+    display: inline-block;
+    height: var(--roll-lh);
+    overflow: hidden;
+    line-height: var(--roll-lh);
+    vertical-align: bottom;
+  }
+
+  /* Words / units: room for Arabic ascenders and descenders, clipped only below */
+  .roll-mask-text {
+    overflow: visible;
+    clip-path: inset(-0.5em -0.3em -0.3em -0.3em);
+  }
+
+  .roll-col {
+    display: flex;
+    flex-direction: column;
+    will-change: transform;
+  }
+
+  .roll-cell {
+    display: block;
+    height: var(--roll-lh);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  .roll-run {
+    display: inline-block;
+    white-space: pre;
+  }
+}
+
+/* =========================================================
+   Next collection (NextCollection.jsx): pinned panel, the next colour rises with the scroll.
+   Clear of the fixed header and footer bar. Server paint: colour hidden (no JS / reduced
+   motion keep it so, and drop the scroll progress: it is a plain link then).
+   ========================================================= */
+
+@layer components {
+  .next-face {
+    padding-block: calc(2 * var(--spacing-gutter) + var(--spacing-nav-btn));
+  }
+
+  .next-fill {
+    clip-path: inset(100% 0% 0% 0%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .next-progress {
+      display: none;
+    }
+  }
+}
+
+/* =========================================================
+   About page. Hero (AboutHero.jsx): one pinned scene, the two words of the statement
+   around an arched window (--arch-w × --arch-h, centred) that opens to full bleed with
+   the scroll. .arch-box is the arch itself (JS measures it); .window-clip paints it.
+   ========================================================= */
+
+@layer components {
+  .about-hero {
+    --arch-w: calc(22vw * var(--s));
+    --arch-h: 60svh;
+    --hero-word: min(11.5vw, 21svh);
+    --hero-edge: calc(2 * var(--spacing-gutter) + var(--spacing-nav-btn)); /* clear of the fixed chrome */
+  }
+
+  .about-hero:lang(en) {
+    --hero-word: min(9vw, 22svh);
+  }
+
+  @media (max-width: 650px) {
+    .about-hero {
+      --arch-w: 64vw;
+      --arch-h: 44svh;
+      --hero-word: 17vw;
+    }
+
+    .about-hero:lang(en) {
+      --hero-word: 12.5vw;
+    }
+  }
+
+  .arch-box {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: var(--arch-w);
+    height: var(--arch-h);
+  }
+
+  .window-clip {
+    clip-path: inset(
+      calc(50% - var(--arch-h) / 2) calc(50% - var(--arch-w) / 2) round calc(var(--arch-w) / 2) calc(var(--arch-w) / 2) 0 0
+    );
+  }
+
+  .window-zoom {
+    transform: scale(1.3);
+  }
+
+  .hero-word {
+    font-size: var(--hero-word);
+  }
+
+  .window-caption {
+    visibility: hidden;
+  }
+
+  .chrome-clear {
+    padding-block: calc(2 * var(--spacing-gutter) + var(--spacing-nav-btn));
+  }
+
+  /* Manifesto (Arabic): lines filled by kashida (lib/justify.js); this only spreads the last
+     few pixels. Each SplitText line is its own block, whose last line is never justified. */
+  :lang(ar) .manifesto-line {
+    text-align-last: justify;
+  }
+
+  :lang(ar) .manifesto-line:last-child {
+    text-align-last: auto;
+  }
+
+  .journey-dot {
+    border: 1px solid var(--color-clay);
+    background-color: var(--color-plaster);
+    transition: background-color 0.4s;
+  }
+
+  .journey-step.is-past .journey-dot {
+    background-color: var(--color-clay);
+  }
+
+  /* No scroll scene: the arch stays an arch (the caption belongs to the opened photo) */
+  @media (prefers-reduced-motion: reduce) {
+    .window-zoom {
+      transform: none;
+    }
+  }
+}
+
+/* =========================================================
+   Scrollbar — a thin floating pill, no track. Clay, firmer on hover / drag.
+   Chromium / Safari: ::-webkit-scrollbar (scrollbar-color must stay auto there,
+   or Chromium ignores these rules). Firefox: scrollbar-width / scrollbar-color.
+   ========================================================= */
+
+:root {
+  --scrollbar-thumb: color-mix(in srgb, var(--color-clay) 55%, transparent);
+  --scrollbar-thumb-active: var(--color-clay);
+  --scrollbar-size: 10px; /* hit area; the visible pill is narrower (transparent border) */
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+}
+
+::-webkit-scrollbar {
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
+  background: transparent;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  min-height: 48px;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-color: var(--scrollbar-thumb);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  border-width: 2px;
+  background-color: var(--scrollbar-thumb-active);
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+}
+
+/* Contact channels: the arrow nudges toward the reading end, the value dims a touch */
+@layer components {
+  .channel-link .channel-arrow {
+    transition: translate var(--duration-hover) var(--ease-rukn);
+  }
+  .channel-link .font-display {
+    transition: opacity var(--duration-hover) var(--ease-rukn);
+  }
+  @media (hover: hover) {
+    .channel-link:hover .channel-arrow {
+      translate: 0.25em -0.25em;
+    }
+    [dir="rtl"] .channel-link:hover .channel-arrow {
+      translate: -0.25em -0.25em;
+    }
+    .channel-link:hover .font-display {
+      opacity: 0.7;
+    }
+  }
+  .channel-link:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 4px;
+  }
 }

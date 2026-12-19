@@ -6,12 +6,14 @@ import { fontVariables } from "@/app/fonts";
 import { siteConfig } from "@/config/site";
 import { SmoothScroll } from "@/lib/lenis";
 import { ChromeProvider, ChromeLayer } from "@/components/chrome/ChromeProvider";
+import { LeadOverlay } from "@/components/overlays/LeadOverlay";
 import { Header } from "@/components/chrome/Header";
 import { FooterBar } from "@/components/chrome/FooterBar";
 import { Preloader } from "@/components/motion/Preloader";
 import { SelectionMenu } from "@/components/selection/SelectionMenu";
 import { TransitionProvider } from "@/components/transition/TransitionProvider";
 import { Cursor } from "@/components/motion/Cursor";
+import { TabTitle } from "@/components/chrome/TabTitle";
 import { gateScript } from "@/lib/preloader";
 import Script from "next/script";
 import "@/app/globals.css";
@@ -28,8 +30,6 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
-  const isAr = locale === "ar";
-
   return {
     metadataBase: new URL(siteConfig.url),
     title: {
@@ -37,15 +37,9 @@ export async function generateMetadata({ params }) {
       template: `%s | ${siteConfig.name[locale]}`,
     },
     description: siteConfig.description[locale],
-    alternates: {
-      canonical: `/${locale}`,
-      languages: { ar: "/ar", en: "/en", "x-default": "/ar" },
-    },
-    openGraph: {
-      type: "website",
-      locale: isAr ? "ar_SA" : "en_US",
-      siteName: siteConfig.name[locale],
-    },
+    // canonical / hreflang / Open Graph are set per page (pageMetadata in src/lib/seo.js).
+    applicationName: siteConfig.name[locale],
+    formatDetection: { telephone: false },
   };
 }
 
@@ -88,8 +82,10 @@ export default async function LocaleLayout({ children, params }) {
               <ChromeLayer edge="footer">
                 <FooterBar />
               </ChromeLayer>
+              <LeadOverlay />
               <Preloader />
               <Cursor />
+              <TabTitle />
               </TransitionProvider>
             </ChromeProvider>
           </SmoothScroll>

@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, SplitText, useGSAP, prefersReducedMotion } from "@/lib/gsap";
+import { whenNear } from "@/lib/whenNear";
 
 // Line reveal (AGENTS.md §5.1). Lines only: chars/words would break Arabic joining.
 // ---- Tweakable values ----
@@ -28,18 +29,25 @@ export function revealLines(lines, { trigger, delay = 0, duration = LINE.duratio
 
 // <LineReveal as="h2" className="text-h2">…</LineReveal>
 // autoSplit re-splits on resize / font load; the returned tween keeps its place across re-splits.
+// The split waits until the element is near the screen (lib/whenNear.js): splitting every block
+// of the page up front was the main cost of the first load.
 export function LineReveal({ as: Tag = "div", children, className = "", delay = 0, duration, ...props }) {
   const ref = useRef(null);
 
   useGSAP(
-    () => {
+    (context, contextSafe) => {
       const el = ref.current;
-      SplitText.create(el, {
-        type: "lines",
-        linesClass: "reveal-line",
-        autoSplit: true,
-        onSplit: (self) => revealLines(self.lines, { trigger: el, delay, duration }),
-      });
+      return whenNear(
+        el,
+        contextSafe(() =>
+          SplitText.create(el, {
+            type: "lines",
+            linesClass: "reveal-line",
+            autoSplit: true,
+            onSplit: (self) => revealLines(self.lines, { trigger: el, delay, duration }),
+          }),
+        ),
+      );
     },
     { scope: ref },
   );

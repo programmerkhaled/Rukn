@@ -2,9 +2,10 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   name: { ar: "ركن", en: "RUKN" },
   tagline: { ar: "نبني ما يبقى", en: "Built to Remain" },
+  founded: 2011, // ديمو
   description: {
-    ar: "ركن للتطوير العقاري: شقق وفلل بتصميم معاصر مستوحى من العمارة النجدية في جدة والرياض والساحل.",
-    en: "RUKN Developments: contemporary apartments and villas inspired by Najdi architecture in Jeddah, Riyadh and the coast.",
+    ar: "ركن للتطوير العقاري: شقق وفلل بتصميم معاصر مستوحى من العمارة النجدية على ساحل جدة وفي قلب الرياض.",
+    en: "RUKN Developments: contemporary apartments and villas inspired by Najdi architecture on the Jeddah coast and in the heart of Riyadh.",
   },
   contact: {
     whatsapp: "966500000000", // ديمو

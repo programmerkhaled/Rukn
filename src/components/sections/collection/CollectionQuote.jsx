@@ -6,10 +6,10 @@ import { OutroMarquee } from "./OutroMarquee";
 // then the speaker's name and role, all revealed by line.
 export function CollectionQuote({ label, title, color, quote, name, role }) {
   return (
-    <section aria-label={label} className="overflow-x-clip pb-section text-charcoal">
+    <section aria-label={label} className="overflow-x-clip pb-stack text-charcoal">
       <OutroMarquee title={title} color={color} />
 
-      <figure className="page-grid mt-section">
+      <figure className="page-grid mt-block">
         {/* The RUKN corner stands in for an opening quote mark (it never mirrors). */}
         <RuknMark className="col-span-1 mt-[0.35em] size-[calc(2.4vw*var(--s))] text-clay" />
 
@@ -19,7 +19,7 @@ export function CollectionQuote({ label, title, color, quote, name, role }) {
           </LineReveal>
         </blockquote>
 
-        <figcaption className="col-span-5 col-start-2 mt-section text-body tablet:col-span-5 mobile:col-span-4 mobile:col-start-1 mobile:mt-gutter">
+        <figcaption className="col-span-5 col-start-2 mt-block text-body tablet:col-span-5 mobile:col-span-4 mobile:col-start-1 mobile:mt-gutter">
           <LineReveal as="p" className="font-medium">
             {name}
           </LineReveal>

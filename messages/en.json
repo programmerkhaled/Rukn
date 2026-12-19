@@ -26,14 +26,23 @@
       "ar": "العربية",
       "en": "English"
     },
-    "selectionClose": "Close"
+    "selectionClose": "Close",
+    "away": [
+      "Your corner awaits 🏠",
+      "We miss you 🤍",
+      "Tour’s not over…",
+      "Your next home ✦",
+      "Your spot is saved 🔑",
+      "The view’s still here 🌅",
+      "Come back soon 🌴"
+    ]
   },
   "Preloader": {
     "label": "Loading"
   },
   "Home": {
-    "introLine1": "Contemporary apartments and villas inspired by Najdi architecture",
-    "introLine2": "across Jeddah, Riyadh and the coast",
+    "introLine1": "Contemporary apartments and villas, in the spirit of Najdi architecture",
+    "introLine2": "on the Jeddah coast and in the heart of Riyadh",
     "priceLabel": "Starting from",
     "heroAlt": "Facade of a RUKN residential building with Najdi details"
   },
@@ -47,10 +56,23 @@
     "scroll": "(Scroll)",
     "overview": "Overview",
     "galleryAlt": "{name}: view {n}",
-    "quoteLabel": "From the team",
+    "quoteLabel": "In our team's words",
     "valuesLabel": "In numbers",
     "valueAlt": "{name}: {label}",
-    "parallaxAlt": "{name}: view {n}"
+    "parallaxAlt": "{name}: view {n}",
+    "projectsLabel": "Projects",
+    "sliderLabel": "{name} projects",
+    "prev": "Previous project",
+    "next": "Next project",
+    "slideOf": "{current} of {total}",
+    "units": "{count} residences",
+    "area": "{area} m²",
+    "handover": "Handover {date}",
+    "projectAlt": "{name} in {city}",
+    "talkToUs": "Talk to us",
+    "ctaNote": "Our sales team replies within one working day.",
+    "nextLabel": "Next",
+    "nextHint": "(Keep scrolling)"
   },
   "Collections": {
     "seafront": {
@@ -67,7 +89,8 @@
         "Three projects along the waterfront, each with its own private beach and a small marina.",
         "From quiet apartments to villas right on the water, starting at 140 m².",
         "The first phase is handed over in Q4 2027, on a published and regularly updated build schedule."
-      ]
+      ],
+      "cta": "Reserve your place by the sea"
     },
     "oases": {
       "intro": {
@@ -83,7 +106,8 @@
         "Two complete communities, with schools, mosques and shops within walking distance.",
         "Gardens and shaded paths cover more than half the land, watered with recycled water.",
         "The first homes are handed over in 2028, with the gardens finished before residents move in."
-      ]
+      ],
+      "cta": "Reserve your home among the gardens"
     },
     "city-core": {
       "intro": {
@@ -98,8 +122,9 @@
       "values": [
         "Four mid-rise towers, each with its own lobby and a shared rooftop.",
         "The metro station is a five-minute walk away, so the car can stay parked.",
-        "The first two towers are handed over in 2027, the other two within a year."
-      ]
+        "The first two projects are handed over in 2027, the third follows in 2028."
+      ],
+      "cta": "Reserve your place in the heart of the city"
     },
     "rare": {
       "intro": {
@@ -108,14 +133,251 @@
       },
       "quote": {
         "text": "Rarity isn't in the price. It's in something being made only once.",
-        "name": "Faisal Al-Dosari",
+        "name": "Abdullah Al-Rashid",
         "role": "Founder & CEO, RUKN"
       },
       "values": [
         "One tower, designed as a landmark on the skyline, not a copy of another.",
         "Only twenty-four residences, one or two to a floor.",
         "Handover in 2029, with finishes tailored to each owner."
-      ]
+      ],
+      "cta": "Reserve one of twenty-four"
     }
+  },
+  "Lead": {
+    "label": "Register interest",
+    "title": "Let's find your home",
+    "intro": "Leave your details and a RUKN advisor will contact you within one working day.",
+    "close": "Close",
+    "name": "Name",
+    "namePlaceholder": "Full name",
+    "phone": "Mobile number",
+    "phoneHint": "9 digits starting with 5",
+    "budget": "Budget",
+    "budgetPlaceholder": "Choose a budget",
+    "budgets": {
+      "lt1": "Under SAR 1M",
+      "1to2": "SAR 1M – 2M",
+      "2to4": "SAR 2M – 4M",
+      "gt4": "Over SAR 4M"
+    },
+    "project": "Preferred project",
+    "noPreference": "Not decided yet",
+    "anyInCollection": "Any project in {name}",
+    "contactBy": "Contact me by",
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "submit": "Send request",
+    "sending": "Sending…",
+    "privacy": "We only use your details to contact you about this request.",
+    "errors": {
+      "name": "Enter your name (at least 2 characters).",
+      "phone": "Enter a 9-digit Saudi mobile number starting with 5.",
+      "budget": "Choose a budget."
+    },
+    "waMessage": "Hello, I'm {name}. I'm interested in {project}, with a budget of {budget}. My mobile: {phone}",
+    "thanksTitle": "Thank you, {name}",
+    "thanksCall": "We've received your request. One of our advisors will call you within one working day.",
+    "thanksWhatsapp": "We've opened a WhatsApp chat with our sales team. If it didn't open, use the button below.",
+    "openWhatsapp": "Open WhatsApp",
+    "done": "Done"
+  },
+  "Project": {
+    "heroAlt": "A view of {name}",
+    "breadcrumb": "Breadcrumb",
+    "overview": "Overview",
+    "specs": {
+      "location": "Location",
+      "kind": "Residences",
+      "units": "Units",
+      "area": "Sizes",
+      "handover": "Handover",
+      "from": "Starting from"
+    },
+    "unitsValue": "{count} units",
+    "areaValue": "{area} m²",
+    "plansLabel": "Floor plans",
+    "plansTitle": "Choose the space that fits your day",
+    "plansTabs": "Unit types",
+    "beds": "Bedrooms",
+    "baths": "Bathrooms",
+    "area": "Size",
+    "from": "From",
+    "planAlt": "Floor plan of the {unit} at {name}",
+    "askUnit": "Ask about this unit",
+    "paymentLabel": "Payment plan",
+    "paymentTitle": "Pay 10% and reserve your home today",
+    "paymentSteps": [
+      "On signing the reservation contract.",
+      "In interest-free instalments tied to construction milestones.",
+      "When you receive your finished home."
+    ],
+    "paymentNote": "Indicative plan; full terms are set out in the reservation contract.",
+    "progressLabel": "Construction",
+    "progressTitle": "Completed",
+    "updated": "Last updated: {date}",
+    "status": {
+      "done": "Completed",
+      "current": "In progress",
+      "upcoming": "Upcoming"
+    },
+    "galleryLabel": "Gallery",
+    "galleryAlt": "{name}, image {n}",
+    "ctaTitle": "Register your interest in {name}",
+    "nextLabel": "Next project"
+  },
+  "Projects": {
+    "rukn-shoreline": {
+      "intro": "A home on the Corniche, with the sea part of every day",
+      "body": "On Jeddah's Corniche: apartments and penthouses with deep terraces facing the water, and shaded walkways that lead straight to the beach."
+    },
+    "rukn-marina": {
+      "intro": "Marina living, at a calmer pace",
+      "body": "Apartments, townhouses and villas around a private marina in South Obhur, with promenades and courtyards that bring neighbours together at sunset."
+    },
+    "rukn-obhur": {
+      "intro": "Villas on the water, with nothing in between",
+      "body": "Villas with private pools on the North Obhur shore, designed around privacy, daylight and the sea breeze."
+    },
+    "rukn-wadi": {
+      "intro": "A home among the green, close to the city",
+      "body": "Townhouses and villas on the edge of Wadi Hanifa, wrapped in gardens and walking and cycling trails."
+    },
+    "rukn-nakheel": {
+      "intro": "A quiet neighbourhood under the palms",
+      "body": "A family community in Al Nakheel, its homes opening onto inner gardens, with a school and playgrounds a short walk away."
+    },
+    "rukn-olaya": {
+      "intro": "In the heart of Olaya, with everything close",
+      "body": "Urban apartments in Olaya, minutes from the metro, offices and restaurants, designed to make every square metre count."
+    },
+    "rukn-sulaimania": {
+      "intro": "Neighbourhood calm, city at hand",
+      "body": "Apartments in Al Sulaimania between two main roads, with a rooftop garden and shared spaces to work and meet."
+    },
+    "rukn-murabba": {
+      "intro": "Najdi architecture, for today",
+      "body": "Apartments and duplexes in Al Murabba that revive Najdi courtyards and terraces with contemporary materials and detail."
+    },
+    "rukn-horizon": {
+      "intro": "Twenty-four residences above the skyline",
+      "body": "A landmark tower in the Financial District with only twenty-four residences, each with a full view across Riyadh."
+    }
+  },
+  "About": {
+    "metaTitle": "About RUKN",
+    "metaDescription": "RUKN is a Saudi real-estate developer building homes with the spirit of Najdi architecture, in the language of today, in Jeddah and Riyadh.",
+    "eyebrow": "Saudi real-estate developer",
+    "title": "Built to Remain",
+    "summary": "We design homes that carry the spirit of Najdi architecture (shade, courtyard, proportion) and build them in today's language in Riyadh and Jeddah.",
+    "since": "Since {year}",
+    "heroAlt": "An inner courtyard in a RUKN project",
+    "quoteLabel": "A word from our founder",
+    "quote": "We don't measure a project on handover day, but twenty years on, when the home is still beautiful and its family still lives there.",
+    "quoteName": "Abdullah Al-Rashid",
+    "quoteRole": "Founder & CEO",
+    "parallaxAlt": "A view of a RUKN project",
+    "valuesLabel": "Our values",
+    "valuesTitle": "Four principles we never trade",
+    "values": [
+      {
+        "title": "Permanence",
+        "body": "Materials and details chosen to last for decades, not just to impress in photographs."
+      },
+      {
+        "title": "Identity",
+        "body": "Najdi architecture inspires our shade, courtyards and proportions, without literal imitation."
+      },
+      {
+        "title": "Clarity",
+        "body": "Published prices, a written payment plan and regular construction progress reports."
+      },
+      {
+        "title": "Neighbourhood",
+        "body": "We design neighbourhoods before homes: squares, walkways and gardens that bring people together."
+      }
+    ],
+    "numbersLabel": "In numbers",
+    "numbers": {
+      "years": "Years of building",
+      "projects": "Active projects",
+      "units": "Homes under construction",
+      "cities": "Cities"
+    },
+    "ctaTitle": "Let's build what remains, together",
+    "heroLines": [
+      "Built",
+      "to Remain"
+    ],
+    "windowCaption": "Every project begins with shade: a courtyard that gathers the home, a wall that shelters it, a window that chooses its view.",
+    "manifestoLabel": "Manifesto",
+    "manifesto": "We don't build for a season, or for a photograph. We build homes that age with dignity, that know the midday heat and the cool of the night, that guard their family's privacy and open a piece of sky at the heart of the courtyard. That is what Najd taught us, and what we rewrite in the language of today.",
+    "manifestoNote": "From choosing the land to life after handover, one team carries the whole responsibility: design, construction and care.",
+    "journeyLabel": "Our journey",
+    "journeyTitle": "Fifteen years, unhurried",
+    "journey": [
+      {
+        "year": "2011",
+        "title": "Founded in Riyadh",
+        "body": "A small studio, five architects and engineers, and one idea: to give the Saudi home back its shade."
+      },
+      {
+        "year": "2015",
+        "title": "Our first residence",
+        "body": "We handed over our first residential building in north Riyadh. Its first families still live there today."
+      },
+      {
+        "year": "2019",
+        "title": "Arriving in Jeddah",
+        "body": "We carried the language of Najd to the Red Sea coast, and learned how a courtyard meets the sea breeze."
+      },
+      {
+        "year": "2024",
+        "title": "Four collections",
+        "body": "We launched our four collections: Seafront, Oases, City Core and Rare, each with its own character and its own residents."
+      },
+      {
+        "year": "2027",
+        "title": "First handovers",
+        "body": "The first collection homes are handed over, on a published schedule with regular construction reports."
+      }
+    ],
+    "founderAlt": "Architectural detail from RUKN's work"
+  },
+  "Contact": {
+    "metaTitle": "Contact us",
+    "metaDescription": "Reach RUKN's advisors on WhatsApp, by phone or email, or visit our offices in Jeddah and Riyadh.",
+    "label": "Contact",
+    "title": "Let's talk",
+    "intro": "Your first home or your next investment: the RUKN team will answer your questions and arrange a site visit when it suits you.",
+    "channelsLabel": "Get in touch",
+    "channels": {
+      "whatsapp": "WhatsApp",
+      "phone": "Phone",
+      "email": "Email"
+    },
+    "channelHint": {
+      "whatsapp": "Replies within an hour in office hours",
+      "phone": "Sales centre",
+      "email": "Enquiries & partnerships"
+    },
+    "officesLabel": "Our offices",
+    "offices": [
+      {
+        "city": "Jeddah",
+        "address": "Corniche Road, Al Shati District",
+        "hours": "Sun – Thu · 9:00 – 18:00"
+      },
+      {
+        "city": "Riyadh",
+        "address": "King Fahd Road, Al Olaya District",
+        "hours": "Sun – Thu · 9:00 – 18:00"
+      }
+    ],
+    "mapLink": "Open in Maps",
+    "formTitle": "Leave your details",
+    "formIntro": "and one of our advisors will contact you within one working day.",
+    "marquee": "Talk to RUKN",
+    "startChat": "Start a chat"
   }
 }

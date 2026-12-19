@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
+import { whenNear } from "@/lib/whenNear";
 
 // Scrubbed parallax image (AGENTS.md §5.7-5/6/7). The photo is taller than its frame
 // (overscan on top and bottom) and drifts from -amount to +amount yPercent while the
@@ -23,10 +24,11 @@ export function ParallaxImage({
   const ref = useRef(null);
 
   useGSAP(
-    () => {
+    (context, contextSafe) => {
       if (prefersReducedMotion()) return;
       const inner = ref.current.querySelector(".parallax-img");
-      gsap.fromTo(
+      // Set up near the screen (lib/whenNear.js); it starts moving only once it enters anyway.
+      return whenNear(ref.current, contextSafe(() => gsap.fromTo(
         inner,
         { yPercent: -amount, scale: zoom },
         {
@@ -35,7 +37,7 @@ export function ParallaxImage({
           ease: "none",
           scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: SCRUB },
         },
-      );
+      )));
     },
     { scope: ref },
   );
